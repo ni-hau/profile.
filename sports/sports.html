@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JI — กีฬา</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ Inter และ Prompt เพื่อความคลีนและทันสมัยแบบ Apple -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- ตั้งค่า Tailwind และไฟล์ CSS แยก (อยู่ในโฟลเดอร์ sports เดียวกันแล้ว) -->
+    <script src="sports-script.js"></script>
+    <link rel="stylesheet" href="sports-style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- แถบ Navigation ด้านบนสุดสไตล์ Apple แยกหมวดหมู่ ร่างกาย และ กีฬา (จัดชิดซ้ายทั้งหมด) -->
+    <header class="fixed top-0 inset-x-0 z-50 apple-glass border-b border-white/[0.08]">
+        <div class="max-w-5xl mx-auto px-6 h-12 flex items-center justify-between text-xs tracking-wide text-[#f5f5f7]/80">
+            <!-- กลุ่มเมนู switchTab จัดชิดด้านซ้าย -->
+            <div class="flex items-center space-x-6 sm:space-x-8">
+                <!-- ชื่อแบรนด์ / หน้าหลัก (ถอยออกไป 1 โฟลเดอร์) -->
+                <a href="../index.html" class="font-medium text-white hover:text-white transition-colors cursor-pointer">JI</a>
+
+                <!-- เมนูแยกหมวดหมู่ -->
+                <nav class="flex items-center space-x-6 sm:space-x-8">
+                    <a href="../myproflie/profile.html" class="text-[#86868b] hover:text-white transition-colors py-1">แนะนำตัว</a>
+                    <a href="sports.html" class="font-medium text-white hover:text-white transition-colors cursor-pointer py-1">กีฬา</a>
+                    <a href="../ig/ig.html" class="text-[#86868b] hover:text-white transition-colors py-1">หา IG คนส่อง</a>
+                </nav>
+            </div>
+
+            <!-- ป้ายกำกับด้านขวา -->
+            <span class="text-[#86868b] hidden sm:inline">Portfolio</span>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-6 pt-24 pb-16 relative">
+        <div class="absolute top-1/2 right-1/4 translate-x-1/4 -translate-y-1/2 w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] bg-white/[0.04] rounded-full blur-[100px] pointer-events-none"></div>
+
+        <!-- 3. หน้าหมวดหมู่ "กีฬา" -->
+        <div id="section-sports" class="max-w-4xl w-full mx-auto flex-col items-center text-center animate-apple-reveal">
+            <span class="text-xs font-medium tracking-widest uppercase text-[#86868b] mb-3">Athletics & Activity</span>
+            <h2 class="apple-gradient-text text-4xl sm:text-6xl font-semibold tracking-tight mb-4">ปิดอยู่</h2>
+            <p class="text-sm sm:text-lg text-[#86868b] max-w-lg mb-10">
+
+            </p>
+            
+        </div>
+    </main>
+
+    <!-- ส่วนท้ายเว็บเรียบๆ สไตล์ Apple Footer -->
+    <footer class="py-6 text-center text-[11px] text-[#6e6e73] border-t border-white/[0.06]">
+        <p>© 2026 JI. All rights reserved.</p>
+    </footer>
+</body>
+</html>

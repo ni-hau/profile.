@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JI — หน้าหลัก</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ Inter และ Prompt เพื่อความคลีนและทันสมัยแบบ Apple -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- เชื่อมต่อไฟล์ CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Inter', 'Prompt', 'sans-serif'],
+                    },
+                    animation: {
+                        'apple-reveal': 'appleReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'apple-reveal-delay': 'appleReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards',
+                        'apple-reveal-delay-2': 'appleReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards',
+                        'shake': 'shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both',
+                    },
+                    keyframes: {
+                        appleReveal: {
+                            '0%': { opacity: '0', transform: 'translateY(24px) scale(0.98)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(4px, 0, 0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- ==================== ระบบ Sign In / PIN Gate (บังคับก่อนเข้าหน้าหลัก) ==================== -->
+    <div id="auth-gate" class="fixed inset-0 z-[100] bg-black/95 backdrop-blur-2xl flex items-center justify-center px-4 py-8 overflow-y-auto">
+        <!-- แสงเรืองรองด้านหลัง -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[460px] sm:h-[460px] bg-white/[0.05] rounded-full blur-[110px] pointer-events-none"></div>
+
+        <div id="auth-card-box" class="auth-card relative w-full max-w-md rounded-[2rem] p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.95)]">
+            
+            <!-- โหมดที่ 1: ลงทะเบียนชื่อ (ชื่อหลัก) + ชื่อ IG และสร้าง PIN 4 หลัก -->
+            <div id="view-register" class="space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white/[0.08] border border-white/10 text-white text-lg font-semibold mb-1">
+                        JI
+                    </div>
+                    <h2 class="text-2xl font-semibold tracking-tight text-white">เข้าสู่ระบบ JI</h2>
+                    <p class="text-xs sm:text-sm text-[#86868b] leading-relaxed">
+                        กรอกชื่อของคุณเพื่อใช้เป็นชื่อหลัก พร้อมระบุชื่อ IG และสร้าง PIN 4 หลักสำหรับเข้าใช้งาน
+                    </p>
+                </div>
+
+                <form id="register-form" class="space-y-4" novalidate>
+                    <!-- ช่องกรอกชื่อ (ชื่อหลัก) -->
+                    <div>
+                        <label for="reg-name-input" class="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                            ชื่อของคุณ (ชื่อหลัก) <span class="text-red-400">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="reg-name-input" 
+                            placeholder="กรอกชื่อของคุณ..."
+                            autocomplete="off"
+                            class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/[0.12] text-sm text-white placeholder-[#6e6e73] focus:outline-none focus:border-white/40 focus:bg-white/[0.09] transition-all"
+                        >
+                    </div>
+
+                    <!-- ช่องกรอกชื่อ IG (สำหรับหน้าหา IG คนส่อง) -->
+                    <div>
+                        <label for="reg-ig-input" class="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                            ชื่อ Instagram (IG) <span class="text-red-400">*</span>
+                        </label>
+                        <div class="relative flex items-center">
+                            <span class="absolute left-3.5 text-sm text-[#86868b] select-none">@</span>
+                            <input 
+                                type="text" 
+                                id="reg-ig-input" 
+                                placeholder="your_ig_username"
+                                autocomplete="off"
+                                class="w-full pl-8 pr-4 py-3 rounded-xl bg-white/[0.06] border border-white/[0.12] text-sm text-white placeholder-[#6e6e73] focus:outline-none focus:border-white/40 focus:bg-white/[0.09] transition-all"
+                            >
+                        </div>
+                        <p class="text-[11px] text-[#6e6e73] mt-1">ชื่อ IG จะถูกเก็บไว้แสดงในหน้า "หา IG คนส่อง"</p>
+                    </div>
+
+                    <!-- ช่องสร้าง PIN 4 หลัก -->
+                    <div>
+                        <label for="reg-pin-input" class="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                            สร้างรหัส PIN 4 หลัก <span class="text-red-400">*</span>
+                        </label>
+                        <input 
+                            type="password" 
+                            id="reg-pin-input" 
+                            inputmode="numeric"
+                            maxlength="4"
+                            placeholder="••••"
+                            autocomplete="new-password"
+                            class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/[0.12] text-center text-lg tracking-[0.5em] text-white placeholder-[#6e6e73] focus:outline-none focus:border-white/40 focus:bg-white/[0.09] transition-all"
+                        >
+                        <p class="text-[11px] text-[#6e6e73] mt-1.5">ใช้ตัวเลข 4 หลัก (0-9) เท่านั้น</p>
+                    </div>
+
+                    <!-- ข้อความแจ้งเตือนข้อผิดพลาด -->
+                    <div id="register-error" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-3.5 py-2.5"></div>
+
+                    <button 
+                        type="submit" 
+                        class="w-full py-3 rounded-xl bg-white text-black text-sm font-medium hover:bg-[#e5e5ea] active:scale-[0.99] transition-all cursor-pointer"
+                    >
+                        บันทึกชื่อและสร้าง PIN
+                    </button>
+                </form>
+
+                <!-- ลิงก์สลับไปหน้าเข้าสู่ระบบด้วย PIN (กรณีเคยลงทะเบียนไว้แล้ว) -->
+                <div class="pt-2 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+                    <button 
+                        type="button" 
+                        id="btn-switch-to-login" 
+                        class="text-[#a1a1a6] hover:text-white transition-colors cursor-pointer py-1"
+                    >
+                        เคยกรอกชื่อแล้ว? เข้าสู่ระบบด้วย PIN
+                    </button>
+                    <button 
+                        type="button" 
+                        id="btn-go-forgot-from-reg" 
+                        class="text-[#86868b] hover:text-white transition-colors cursor-pointer py-1"
+                    >
+                        ลืม PIN?
+                    </button>
+                </div>
+            </div>
+
+            <!-- โหมดที่ 2: เข้าสู่ระบบด้วย PIN 4 หลัก (แสดงชื่อหลัก) -->
+            <div id="view-login-pin" class="hidden space-y-6">
+                <div class="text-center space-y-1.5">
+                    <p class="text-xs text-[#86868b]">ยินดีต้อนรับกลับมา</p>
+                    <h2 id="login-name-display" class="text-xl font-semibold tracking-tight text-white">ชื่อผู้ใช้</h2>
+                    <p class="text-xs text-[#86868b]">กรอกรหัส PIN 4 หลักเพื่อเข้าสู่หน้าหลัก</p>
+                </div>
+
+                <!-- จุดแสดงสถานะการกรอก PIN 4 หลัก -->
+                <div id="pin-dots" class="flex items-center justify-center gap-4 py-2">
+                    <span class="pin-dot w-3.5 h-3.5 rounded-full border border-white/40 bg-transparent transition-all duration-150"></span>
+                    <span class="pin-dot w-3.5 h-3.5 rounded-full border border-white/40 bg-transparent transition-all duration-150"></span>
+                    <span class="pin-dot w-3.5 h-3.5 rounded-full border border-white/40 bg-transparent transition-all duration-150"></span>
+                    <span class="pin-dot w-3.5 h-3.5 rounded-full border border-white/40 bg-transparent transition-all duration-150"></span>
+                </div>
+
+                <!-- ข้อความแจ้งเตือนเมื่อ PIN ไม่ถูกต้อง -->
+                <div id="login-error" class="hidden text-center text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-3.5 py-2"></div>
+
+                <!-- แป้นพิมพ์ตัวเลข 0-9 -->
+                <div class="grid grid-cols-3 gap-3 max-w-[260px] mx-auto select-none">
+                    <button type="button" data-digit="1" class="pin-key h-14 rounded-full text-xl font-medium text-white flex items-center justify-center cursor-pointer">1</button>
+                    <button type="button" data-digit="2" class="pin-key h-14 rounded-full text-xl font-medium text-white flex items-center justify-center cursor-pointer">2</button>
+                    <button type="button" data-digit="3" class="pin-key h-14 rounded-full text-xl font-medium text-white flex items-center justify-center cursor-pointer">3</button>
+                    <button type="button" data-digit="4" class="pin-key h-14 rounded-full text-xl font-medium text-white flex items-center justify-center cursor-pointer">4</button>
+                    <button type="button" data-digit="5" class="pin-key h-14 rounded-full text-xl font-medium text-white flex items-center justify-center cursor-pointer">5</button>
+                    <button type="button" data-digit="6" class="pin-key h-14 rounded-full text-xl font-medium text-white flex items-center justify-center cursor-pointer">6</button>
+                    <button type="button" data-digit="7" class="pin-key h-14 rounded-full text-xl font-medium text-white flex items-center justify-center cursor-pointer">7</button>
+                    <button type="button" data-digit="8" class="pin-key h-14 rounded-full text-xl font-medium text-white flex items-center justify-center cursor-pointer">8</button>
+                    <button type="button" data-digit="9" class="pin-key h-14 rounded-full text-xl font-medium text-white flex items-center justify-center cursor-pointer">9</button>
+                    <button type="button" id="pin-clear" class="h-14 rounded-full text-xs font-medium text-[#86868b] hover:text-white flex items-center justify-center cursor-pointer transition-colors">ล้าง</button>
+                    <button type="button" data-digit="0" class="pin-key h-14 rounded-full text-xl font-medium text-white flex items-center justify-center cursor-pointer">0</button>
+                    <button type="button" id="pin-backspace" aria-label="ลบตัวเลข" class="h-14 rounded-full text-sm font-medium text-[#86868b] hover:text-white flex items-center justify-center cursor-pointer transition-colors">⌫</button>
+                </div>
+
+                <!-- ปุ่มลืม PIN และเปลี่ยนชื่อผู้ใช้ -->
+                <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
+                    <button 
+                        type="button" 
+                        id="btn-forgot-pin" 
+                        class="text-amber-400/90 hover:text-amber-300 font-medium transition-colors cursor-pointer py-1"
+                    >
+                        ลืม PIN?
+                    </button>
+                    <button 
+                        type="button" 
+                        id="btn-other-user" 
+                        class="text-[#86868b] hover:text-white transition-colors cursor-pointer py-1"
+                    >
+                        ใช้ชื่ออื่น / สร้างใหม่
+                    </button>
+                </div>
+            </div>
+
+            <!-- โหมดที่ 3: กู้คืน / แสดง PIN 4 หลัก เมื่อลืม PIN โดยตรวจสอบจากชื่อหลักหรือชื่อ IG -->
+            <div id="view-forgot-pin" class="hidden space-y-6">
+                <div class="text-center space-y-1.5">
+                    <h2 class="text-xl font-semibold tracking-tight text-white">ตรวจสอบ PIN ของคุณ</h2>
+                    <p class="text-xs sm:text-sm text-[#86868b] leading-relaxed">
+                        กรอกชื่อหลักหรือชื่อ IG ที่เคยลงทะเบียนไว้ หากตรงกันระบบจะแสดง PIN 4 หลักที่คุณสร้างไว้
+                    </p>
+                </div>
+
+                <form id="forgot-form" class="space-y-4" novalidate>
+                    <div>
+                        <label for="forgot-query-input" class="block text-xs font-medium text-[#a1a1a6] mb-1.5">
+                            ชื่อหลัก หรือ ชื่อ IG ที่เคยกรอก
+                        </label>
+                        <input 
+                            type="text" 
+                            id="forgot-query-input" 
+                            placeholder="กรอกชื่อของคุณ หรือ @your_ig"
+                            autocomplete="off"
+                            class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/[0.12] text-sm text-white placeholder-[#6e6e73] focus:outline-none focus:border-white/40 focus:bg-white/[0.09] transition-all"
+                        >
+                    </div>
+
+                    <!-- ข้อความแจ้งเตือนเมื่อไม่พบข้อมูล -->
+                    <div id="forgot-error" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-3.5 py-2.5"></div>
+
+                    <!-- กล่องแสดง PIN ที่กู้คืนได้เมื่อข้อมูลตรงกัน -->
+                    <div id="recovered-pin-box" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-4 text-center space-y-2">
+                        <p class="text-xs text-emerald-300/90">พบข้อมูลของ <span id="recovered-name-label" class="font-semibold"></span> — รหัส PIN ของคุณคือ:</p>
+                        <div id="recovered-pin-value" class="text-3xl font-bold tracking-[0.35em] text-white py-1"></div>
+                        <button 
+                            type="button" 
+                            id="btn-use-recovered-pin" 
+                            class="mt-1 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-emerald-400 text-black text-xs font-semibold hover:bg-emerald-300 transition-colors cursor-pointer"
+                        >
+                            กลับไปกรอก PIN นี้เพื่อเข้าใช้งาน
+                        </button>
+                    </div>
+
+                    <button 
+                        type="submit" 
+                        class="w-full py-3 rounded-xl bg-white text-black text-sm font-medium hover:bg-[#e5e5ea] active:scale-[0.99] transition-all cursor-pointer"
+                    >
+                        ตรวจสอบและแสดง PIN
+                    </button>
+                </form>
+
+                <div class="pt-2 border-t border-white/[0.08] flex items-center justify-between text-xs">
+                    <button 
+                        type="button" 
+                        id="btn-back-from-forgot" 
+                        class="text-[#a1a1a6] hover:text-white transition-colors cursor-pointer py-1"
+                    >
+                        ← กลับไปหน้ากรอก PIN
+                    </button>
+                    <button 
+                        type="button" 
+                        id="btn-go-register-from-forgot" 
+                        class="text-[#86868b] hover:text-white transition-colors cursor-pointer py-1"
+                    >
+                        ลงทะเบียนใหม่
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- แถบ Navigation ด้านบนสุดสไตล์ Apple แยกหมวดหมู่ หน้าหลัก, กีฬา และ หา IG คนส่อง -->
+    <header class="fixed top-0 inset-x-0 z-50 apple-glass border-b border-white/[0.08]">
+        <div class="max-w-5xl mx-auto px-6 h-12 flex items-center justify-between text-xs tracking-wide text-[#f5f5f7]/80">
+            <!-- กลุ่มเมนูจัดชิดด้านซ้าย -->
+            <div class="flex items-center space-x-5 sm:space-x-8">
+                <!-- ชื่อแบรนด์ / หน้าหลัก -->
+                <a href="/index.html" class="font-medium text-white hover:text-white transition-colors py-1">JI</a>
+
+                <!-- เมนูแยกหมวดหมู่ -->
+                <nav class="flex items-center space-x-5 sm:space-x-8">
+                    <a href="myproflie/profile.html" class="text-[#86868b] hover:text-white transition-colors py-1">แนะนำตัว</a>
+                    <a href="sports/sports.html" class="text-[#86868b] hover:text-white transition-colors py-1">กีฬา</a>
+                    <a href="ig/ig.html" class="text-[#86868b] hover:text-white transition-colors py-1">หา IG คนส่อง</a>
+                </nav>
+            </div>
+
+            <!-- ป้ายกำกับด้านขวา (แสดงชื่อหลัก) + ปุ่มล็อกหน้าจอ -->
+            <div class="flex items-center gap-4">
+                <span id="header-name-badge" class="hidden sm:inline text-white font-medium"></span>
+                <button 
+                    type="button" 
+                    id="btn-lock-screen" 
+                    class="text-[#86868b] hover:text-white transition-colors cursor-pointer"
+                >
+                    ล็อก PIN
+                </button>
+                <span class="text-[#86868b] hidden md:inline">Portfolio</span>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="flex-1 flex items-center justify-center px-6 pt-24 pb-16 relative">
+        <div class="absolute top-1/2 right-1/4 translate-x-1/4 -translate-y-1/2 w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] bg-white/[0.04] rounded-full blur-[100px] pointer-events-none"></div>
+        
+        <!-- หน้าหลัก (แนะนำตัว JI + รูปภาพ + แสดงชื่อหลักของผู้เข้าชม) -->
+        <div id="section-home" class="max-w-5xl w-full mx-auto grid grid-cols-2 gap-4 sm:gap-8 items-center transition-opacity duration-500">
+            
+            <!-- ฝั่งซ้าย: ชื่อ JI และคำแนะนำตัว -->
+            <div class="flex flex-col items-start text-left opacity-0 animate-apple-reveal">
+                <p id="welcome-user-greeting" class="text-xs sm:text-base font-medium tracking-wide text-[#86868b] mb-2 sm:mb-3">
+                    สวัสดีครับ, ผมชื่อ
+                </p>
+                
+                <!-- ชื่อ JI ขนาดใหญ่ คมชัด ไล่เฉดสีเงิน -->
+                <h1 class="apple-gradient-text text-5xl sm:text-8xl font-semibold tracking-tight leading-none mb-4 sm:mb-6">
+                    JI
+                </h1>
+
+                <!-- คำโปรยสั้นๆ ด้านล่างชื่อ -->
+                <p class="text-xs sm:text-xl text-[#86868b] font-normal leading-relaxed max-w-md mb-6">
+                    เรียบง่าย ชัดเจน และเป็นตัวเอง
+                </p>
+
+                <!-- ปุ่มลิงก์ไปหน้า ig/ig.html -->
+                <a 
+                    href="ig/ig.html" 
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.12] text-xs sm:text-sm text-white transition-all"
+                >
+                    <span>ดูรายชื่อในหน้า หา IG คนส่อง</span>
+                    <span class="text-[#86868b]">→</span>
+                </a>
+            </div>
+
+            <!-- ฝั่งขวา: กรอบรูปภาพโปรไฟล์สไตล์ Apple Hardware Showcase -->
+            <div class="flex justify-end opacity-0 animate-apple-reveal-delay">
+                <div class="relative w-40 h-40 sm:w-80 sm:h-80 md:w-96 md:h-96 group">
+                    <!-- กรอบรูปโค้งมนขนาดใหญ่ (Squircle) สไตล์ Apple -->
+                    <div class="relative w-full h-full rounded-[1.75rem] sm:rounded-[3rem] overflow-hidden bg-[#1d1d1f] border border-white/[0.2] shadow-[0_20px_50px_rgba(0,0,0,0.9)] transition-transform duration-700 ease-out group-hover:scale-[1.02]">
+                        <img src="png/IMG_4145.jpg.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80';" alt="JI Portrait" class="w-full h-full object-cover object-center brightness-125 contrast-105 transition-transform duration-700 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-white/10 pointer-events-none"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ส่วนท้ายเว็บเรียบๆ สไตล์ Apple Footer -->
+    <footer class="py-6 text-center text-[11px] text-[#6e6e73] border-t border-white/[0.06]">
+        <p>© 2026 JI. All rights reserved.</p>
+    </footer>
+
+    <!-- เชื่อมต่อไฟล์ JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
