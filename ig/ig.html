@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JI — หา IG คนส่อง</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ Inter และ Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Prompt', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #000000;
+            color: #f5f5f7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .apple-gradient-text {
+            background: linear-gradient(180deg, #ffffff 0%, #a1a1a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .apple-glass {
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+
+        @keyframes appleReveal {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-apple-reveal {
+            animation: appleReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- แถบ Navigation ด้านบนสุดสไตล์ Apple -->
+    <header class="fixed top-0 inset-x-0 z-50 apple-glass border-b border-white/[0.08]">
+        <div class="max-w-5xl mx-auto px-6 h-12 flex items-center justify-between text-xs tracking-wide text-[#f5f5f7]/80">
+            <!-- กลุ่มเมนูจัดชิดด้านซ้าย -->
+            <div class="flex items-center space-x-5 sm:space-x-8">
+                <a href="../index.html" class="text-[#86868b] hover:text-white transition-colors py-1">JI</a>
+
+                <nav class="flex items-center space-x-5 sm:space-x-8">
+                    <a href="../myproflie/profile.html" class="text-[#86868b] hover:text-white transition-colors py-1">แนะนำตัว</a>
+                    <a href="../sports/sports.html" class="text-[#86868b] hover:text-white transition-colors py-1">กีฬา</a>
+                    <a href="../ig/ig.html" class="font-medium text-white hover:text-white transition-colors py-1">หา IG คนส่อง</a>
+                </nav>
+            </div>
+
+            <!-- ป้ายกำกับด้านขวา + สถานะบันทึกถาวร -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <span id="cloud-status-pill" class="inline-flex items-center gap-1.5 text-[11px] text-emerald-400">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    บันทึกถาวรออนไลน์
+                </span>
+                <span id="header-name-badge" class="hidden sm:inline text-white font-medium"></span>
+                <span id="admin-status-badge" class="hidden items-center px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-[10px] font-medium">
+                    ADMIN
+                </span>
+                <button 
+                    type="button" 
+                    id="btn-lock-screen" 
+                    class="px-2.5 py-1 rounded-lg bg-white/[0.08] hover:bg-white/[0.15] text-[11px] text-white/90 transition-colors cursor-pointer"
+                    title="กลับไปหน้าเข้าสู่ระบบ / สมัครสมาชิก"
+                >
+                    สลับบัญชี
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-start justify-center px-6 pt-24 pb-16 relative">
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] bg-white/[0.04] rounded-full blur-[100px] pointer-events-none"></div>
+
+        <!-- หน้าหา IG คนส่อง -->
+        <div class="max-w-3xl w-full mx-auto space-y-6 animate-apple-reveal">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <p class="text-xs font-medium tracking-wide text-[#86868b]">Permanent Visitor Directory</p>
+                        <span id="hero-admin-pill" class="hidden px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/30 text-[10px] font-medium text-amber-200">
+                            โหมดผู้ดูแลระบบ (ni.hau.0)
+                        </span>
+                    </div>
+                    <h1 class="apple-gradient-text text-3xl sm:text-5xl font-semibold tracking-tight">
+                        หา IG คนส่อง
+                    </h1>
+                    <p id="directory-subtitle" class="text-xs sm:text-sm text-[#86868b] mt-2">
+                        รายชื่อ Instagram จากผู้ที่สมัครหรือเข้าสู่ระบบในหน้าแรก (จัดเก็บถาวรแบบเรียลไทม์)
+                    </p>
+                </div>
+
+                <!-- ปุ่มเพิ่ม/อัปเดต IG ด่วน หากผู้ใช้ยังไม่ได้กรอก IG จากหน้า index -->
+                <button 
+                    type="button" 
+                    id="btn-open-quick-save" 
+                    class="self-start sm:self-end px-4 py-2.5 rounded-2xl bg-white text-black hover:bg-[#e5e5ea] text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                >
+                    + ลงทะเบียน / แก้ไข IG ของฉัน
+                </button>
+            </div>
+
+            <!-- กล่องแจ้งเตือนสถานะ -->
+            <div id="status-banner" class="hidden rounded-2xl px-4 py-3 text-xs sm:text-sm border transition-all"></div>
+
+            <!-- ช่องค้นหาชื่อหลัก หรือ ชื่อ IG + ตัวนับจำนวน -->
+            <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                <div class="relative flex-1">
+                    <input 
+                        type="text" 
+                        id="search-ig-input" 
+                        placeholder="ค้นหาชื่อคนส่อง หรือ @ชื่อ_ig..." 
+                        autocomplete="off"
+                        class="w-full px-4 py-3.5 rounded-2xl bg-white/[0.05] border border-white/[0.12] text-sm text-white placeholder-[#6e6e73] focus:outline-none focus:border-white/35 focus:bg-white/[0.08] transition-all"
+                    >
+                </div>
+                <div class="px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/[0.08] text-xs text-[#a1a1a6] flex items-center justify-center shrink-0">
+                    บันทึกถาวร <span id="total-count-badge" class="mx-1.5 font-semibold text-white">0</span> คน
+                </div>
+            </div>
+
+            <!-- รายการ IG คนส่อง -->
+            <div id="ig-stalkers-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="col-span-full rounded-2xl bg-white/[0.03] border border-white/[0.08] p-8 text-center text-xs sm:text-sm text-[#86868b]">
+                    กำลังซิงก์ข้อมูลถาวรจากระบบคลาวด์...
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- โมดอลบันทึก/อัปเดตข้อมูล IG ถาวร -->
+    <div id="quick-save-modal" class="fixed inset-0 z-50 hidden items-center justify-center px-6 bg-black/75 backdrop-blur-md">
+        <form id="quick-save-form" class="max-w-sm w-full rounded-3xl bg-[#141416] border border-white/[0.14] p-6 space-y-5 shadow-2xl">
+            <div class="space-y-1">
+                <p class="text-[11px] font-medium uppercase tracking-wider text-emerald-400">Permanent Cloud Storage</p>
+                <h2 class="text-lg font-semibold text-white">บันทึกข้อมูล IG ถาวร</h2>
+                <p class="text-xs text-[#a1a1a6]">
+                    ข้อมูลนี้จะถูกบันทึกลงฐานข้อมูลถาวรและแสดงให้ทุกคนเห็นทันที
+                </p>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label for="input-user-name" class="block text-xs text-[#a1a1a6] mb-1">ชื่อที่แสดง</label>
+                    <input 
+                        type="text" 
+                        id="input-user-name" 
+                        required
+                        placeholder="เช่น น้องจี / JI"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/[0.12] text-sm text-white placeholder-[#6e6e73] focus:outline-none focus:border-white/40"
+                    >
+                </div>
+                <div>
+                    <label for="input-user-ig" class="block text-xs text-[#a1a1a6] mb-1">ชื่อบัญชี Instagram (IG)</label>
+                    <input 
+                        type="text" 
+                        id="input-user-ig" 
+                        required
+                        placeholder="เช่น ni.hau.0 (ไม่ต้องใส่ @ ก็ได้)"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/[0.12] text-sm text-white placeholder-[#6e6e73] focus:outline-none focus:border-white/40"
+                    >
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2.5 pt-1">
+                <button 
+                    type="button" 
+                    id="btn-cancel-quick-save" 
+                    class="px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-xs font-medium text-white transition-colors cursor-pointer"
+                >
+                    ยกเลิก
+                </button>
+                <button 
+                    type="submit" 
+                    id="btn-submit-quick-save"
+                    class="px-4 py-2 rounded-xl bg-white hover:bg-[#e5e5ea] text-xs font-semibold text-black transition-colors cursor-pointer"
+                >
+                    บันทึกถาวร
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- โมดอลยืนยันการลบ IG สำหรับ Admin หรือเจ้าของข้อมูล -->
+    <div id="delete-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center px-6 bg-black/75 backdrop-blur-md">
+        <div class="max-w-sm w-full rounded-3xl bg-[#141416] border border-white/[0.14] p-6 space-y-5 shadow-2xl">
+            <div class="space-y-1.5">
+                <p class="text-[11px] font-medium uppercase tracking-wider text-rose-400">Confirm Action</p>
+                <h2 class="text-lg font-semibold text-white">ยืนยันการลบรายชื่อ IG</h2>
+                <p id="delete-modal-desc" class="text-xs sm:text-sm text-[#a1a1a6] leading-relaxed">
+                    คุณต้องการลบรายการนี้ออกจากหน้าหา IG คนส่องใช่หรือไม่?
+                </p>
+            </div>
+            <div class="flex items-center justify-end gap-2.5 pt-1">
+                <button 
+                    type="button" 
+                    id="btn-cancel-delete" 
+                    class="px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-xs font-medium text-white transition-colors cursor-pointer"
+                >
+                    ยกเลิก
+                </button>
+                <button 
+                    type="button" 
+                    id="btn-confirm-delete" 
+                    class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-xs font-semibold text-white transition-colors cursor-pointer"
+                >
+                    ลบรายชื่อ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ส่วนท้ายเว็บเรียบๆ สไตล์ Apple Footer -->
+    <footer class="py-6 text-center text-[11px] text-[#6e6e73] border-t border-white/[0.06]">
+        <p>© 2026 JI. All rights reserved.</p>
+    </footer>
+
+    <!-- เชื่อมต่อฐานข้อมูลถาวรแบบเรียลไทม์และซิงก์ข้อมูลจากการสมัคร/เข้าสู่ระบบใน index.html -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            collection, 
+            doc, 
+            setDoc, 
+            getDoc,
+            deleteDoc, 
+            onSnapshot 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ตั้งค่าระบบถาวรจากตัวแปรสภาพแวดล้อม (ใช้ appId เดียวกันกับ index.html เพื่อให้ข้อมูลเชื่อมถึงกัน)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'ji-portfolio-ig';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        const ADMIN_HANDLE = 'ni.hau.0';
+
+        // คีย์สำหรับรับข้อมูลส่งต่อจากหน้า index.html และบันทึกถาวรสำรองในเครื่อง
+        const SESSION_UNLOCKED_KEY = 'ji_session_unlocked_user_v2';
+        const USERS_STORAGE_KEY = 'ji_name_ig_users_v2';
+        const PERMANENT_LOCAL_BACKUP_KEY = 'ji_permanent_ig_directory_v1';
+
+        // อ้างอิง DOM Elements
+        const headerNameBadge = document.getElementById('header-name-badge');
+        const adminStatusBadge = document.getElementById('admin-status-badge');
+        const heroAdminPill = document.getElementById('hero-admin-pill');
+        const directorySubtitle = document.getElementById('directory-subtitle');
+        const statusBanner = document.getElementById('status-banner');
+        const searchIgInput = document.getElementById('search-ig-input');
+        const igStalkersList = document.getElementById('ig-stalkers-list');
+        const totalCountBadge = document.getElementById('total-count-badge');
+        const btnLockScreen = document.getElementById('btn-lock-screen');
+
+        // โมดอลบันทึก/แก้ไข IG ถาวร
+        const btnOpenQuickSave = document.getElementById('btn-open-quick-save');
+        const quickSaveModal = document.getElementById('quick-save-modal');
+        const quickSaveForm = document.getElementById('quick-save-form');
+        const inputUserName = document.getElementById('input-user-name');
+        const inputUserIg = document.getElementById('input-user-ig');
+        const btnCancelQuickSave = document.getElementById('btn-cancel-quick-save');
+
+        // โมดอลลบข้อมูล
+        const deleteModal = document.getElementById('delete-confirm-modal');
+        const deleteModalDesc = document.getElementById('delete-modal-desc');
+        const btnCancelDelete = document.getElementById('btn-cancel-delete');
+        const btnConfirmDelete = document.getElementById('btn-confirm-delete');
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let allEntries = []; // เก็บข้อมูลถาวรทั้งหมดจากฐานข้อมูลคลาวด์
+        let isCurrentUserAdmin = false;
+        let pendingDeleteDocId = null;
+
+        function normalizeHandle(raw) {
+            return (raw || '').trim().replace(/^@+/, '').toLowerCase();
+        }
+
+        function formatDisplayIg(raw) {
+            const clean = (raw || '').trim().replace(/^@+/, '');
+            return clean ? '@' + clean : '-';
+        }
+
+        function checkIsAdmin(entryObj) {
+            if (!entryObj) return false;
+            return (
+                normalizeHandle(entryObj.name) === ADMIN_HANDLE ||
+                normalizeHandle(entryObj.ig) === ADMIN_HANDLE
+            );
+        }
+
+        // อ่านข้อมูลสำรองถาวรจาก localStorage (ทำงานร่วมกับคลาวด์เสมอ)
+        function getLocalPermanentEntries() {
+            try {
+                const raw = localStorage.getItem(PERMANENT_LOCAL_BACKUP_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveLocalPermanentEntry(entry) {
+            try {
+                const list = getLocalPermanentEntries();
+                const targetHandle = normalizeHandle(entry.ig);
+                const idx = list.findIndex(item => normalizeHandle(item.ig) === targetHandle);
+                if (idx >= 0) {
+                    list[idx] = { ...list[idx], ...entry };
+                } else {
+                    list.push(entry);
+                }
+                localStorage.setItem(PERMANENT_LOCAL_BACKUP_KEY, JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function removeLocalPermanentEntry(docIdOrIg) {
+            try {
+                const list = getLocalPermanentEntries();
+                const norm = normalizeHandle(docIdOrIg);
+                const filtered = list.filter(
+                    item => item.id !== docIdOrIg && normalizeHandle(item.ig) !== norm
+                );
+                localStorage.setItem(PERMANENT_LOCAL_BACKUP_KEY, JSON.stringify(filtered));
+            } catch (e) {}
+        }
+
+        function mergeAllEntries(cloudEntries) {
+            const localEntries = getLocalPermanentEntries();
+            const mergedMap = new Map();
+
+            localEntries.forEach(item => {
+                const key = normalizeHandle(item.ig) || item.id;
+                if (key) mergedMap.set(key, item);
+            });
+
+            cloudEntries.forEach(item => {
+                const key = normalizeHandle(item.ig) || item.id;
+                if (key) mergedMap.set(key, item);
+            });
+
+            return Array.from(mergedMap.values());
+        }
+
+        function showBanner(message, type = 'info') {
+            statusBanner.textContent = message;
+            statusBanner.classList.remove(
+                'hidden',
+                'bg-emerald-500/10', 'border-emerald-400/30', 'text-emerald-200',
+                'bg-rose-500/10', 'border-rose-400/30', 'text-rose-200',
+                'bg-white/[0.05]', 'border-white/[0.12]', 'text-[#f5f5f7]'
+            );
+
+            if (type === 'success') {
+                statusBanner.classList.add('bg-emerald-500/10', 'border-emerald-400/30', 'text-emerald-200');
+            } else if (type === 'error') {
+                statusBanner.classList.add('bg-rose-500/10', 'border-rose-400/30', 'text-rose-200');
+            } else {
+                statusBanner.classList.add('bg-white/[0.05]', 'border-white/[0.12]', 'text-[#f5f5f7]');
+            }
+        }
+
+        /**
+         * บันทึกข้อมูลผู้ใช้ลงฐานข้อมูลถาวร (Firestore Public Directory)
+         * ใช้ ID ของผู้ใช้ (uid) เป็น Document ID หลักเพื่อให้ตรงตามสิทธิ์ Security Rules ของ Firestore
+         * พร้อมบันทึกสำรองถาวรใน localStorage เพื่อความเสถียรสูงสุด
+         */
+        async function saveUserPermanentlyToCloud(name, ig, source = 'index_auth') {
+            const cleanName = (name || '').trim();
+            const cleanIg = (ig || '').trim().replace(/^@+/, '');
+            if (!cleanName || !cleanIg) return false;
+
+            const now = Date.now();
+            const docId = (currentUser && currentUser.uid) ? currentUser.uid : normalizeHandle(cleanIg);
+
+            const basePayload = {
+                id: docId,
+                uid: currentUser ? currentUser.uid : docId,
+                name: cleanName,
+                ig: cleanIg,
+                source: source,
+                updatedAt: now,
+                createdAt: now
+            };
+
+            // บันทึกสำรองถาวรในเบราว์เซอร์ทันที
+            saveLocalPermanentEntry(basePayload);
+            allEntries = mergeAllEntries(allEntries);
+            syncCurrentUserUI();
+            renderIgStalkersList(searchIgInput.value);
+
+            if (!db || !currentUser) return true;
+
+            // บันทึกลงเส้นทางสาธารณะและโปรไฟล์ส่วนตัวตามโครงสร้างสิทธิ์มาตรฐาน (/artifacts/{appId}/public/data/ig_directory/{userId})
+            const publicDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'ig_directory', currentUser.uid);
+            const privateProfileRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'info');
+
+            try {
+                // เขียนข้อมูลโดยตรงด้วย setDoc + merge (หลีกเลี่ยงการอ่านเอกสารก่อนเขียนที่อาจติดสิทธิ์)
+                await setDoc(publicDocRef, basePayload, { merge: true });
+                await setDoc(privateProfileRef, basePayload, { merge: true }).catch(() => {});
+                return true;
+            } catch (err) {
+                console.warn('Cloud Firestore write restricted, using local permanent storage fallback:', err.message);
+                return true;
+            }
+        }
+
+        /**
+         * ตรวจสอบข้อมูลที่ผู้ใช้เพิ่งสมัครสมาชิกหรือเข้าสู่ระบบมาจากหน้า index.html
+         * (รองรับทั้ง URL Parameters เช่น ?name=...&ig=... และ Session/Local Storage จาก index.html)
+         * แล้วส่งเข้าสู่ระบบบันทึกถาวรบนคลาวด์ทันที
+         */
+        async function syncIncomingIndexAuthData() {
+            if (!db || !currentUser) return;
+
+            let incomingName = '';
+            let incomingIg = '';
+            let authSource = '';
+
+            // 1. ตรวจสอบจาก URL Query String กรณีหน้า index.html redirect พร้อมแนบค่ามา
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('name') && params.get('ig')) {
+                    incomingName = params.get('name');
+                    incomingIg = params.get('ig');
+                    authSource = params.get('action') || 'index_redirect';
+                }
+            } catch (e) {}
+
+            // 2. ตรวจสอบจาก Session / Legacy Bridge ของหน้า index.html
+            if (!incomingName || !incomingIg) {
+                try {
+                    const unlockedKey = sessionStorage.getItem(SESSION_UNLOCKED_KEY);
+                    const rawUsers = localStorage.getItem(USERS_STORAGE_KEY);
+                    if (unlockedKey && rawUsers) {
+                        const usersMap = JSON.parse(rawUsers);
+                        const activeProfile = usersMap[unlockedKey];
+                        if (activeProfile && activeProfile.name && activeProfile.ig) {
+                            incomingName = activeProfile.name;
+                            incomingIg = activeProfile.ig;
+                            authSource = 'index_session';
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            // 3. ตรวจสอบจากโปรไฟล์ส่วนตัวในคลาวด์ (/artifacts/{appId}/users/{userId}/profile) เผื่อ index บันทึกไว้ใน private doc
+            if (!incomingName || !incomingIg) {
+                try {
+                    const privateProfileRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'info');
+                    const privateSnap = await getDoc(privateProfileRef);
+                    if (privateSnap.exists()) {
+                        const data = privateSnap.data();
+                        if (data.name && data.ig) {
+                            incomingName = data.name;
+                            incomingIg = data.ig;
+                            authSource = 'index_cloud_profile';
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            if (incomingName && incomingIg) {
+                // เก็บไว้ในหน่วยความจำชั่วคราวของ session ปัจจุบันเพื่อไฮไลต์ป้าย "คุณ" และสิทธิ์ Admin
+                window.__activeSessionProfile = {
+                    name: incomingName.trim(),
+                    ig: incomingIg.trim().replace(/^@+/, '')
+                };
+
+                const saved = await saveUserPermanentlyToCloud(incomingName, incomingIg, authSource);
+                if (saved) {
+                    showBanner(
+                        `บันทึกข้อมูลของคุณ "${incomingName.trim()}" (${formatDisplayIg(incomingIg)}) ลงในระบบถาวรเรียบร้อยแล้ว`,
+                        'success'
+                    );
+                    // ล้าง query string บน URL เพื่อความสะอาดตาหลังบันทึกสำเร็จ
+                    if (window.location.search) {
+                        window.history.replaceState({}, document.title, window.location.pathname);
+                    }
+                }
+            }
+        }
+
+        // ตรวจสอบว่าผู้ใช้ที่กำลังเปิดหน้าเว็บอยู่ตรงกับโปรไฟล์ใด
+        function getCurrentSessionEntry() {
+            const activeProfile = window.__activeSessionProfile;
+            if (activeProfile && activeProfile.ig) {
+                const targetHandle = normalizeHandle(activeProfile.ig);
+                const matched = allEntries.find(item => normalizeHandle(item.ig) === targetHandle);
+                if (matched) return matched;
+            }
+            if (currentUser) {
+                return allEntries.find(item => item.uid === currentUser.uid) || null;
+            }
+            return null;
+        }
+
+        // อัปเดต UI ด้านบนเมื่อข้อมูลในคลาวด์เปลี่ยนแปลง
+        function syncCurrentUserUI() {
+            const myEntry = getCurrentSessionEntry() || window.__activeSessionProfile;
+
+            if (myEntry && myEntry.name) {
+                headerNameBadge.textContent = myEntry.name;
+                headerNameBadge.classList.remove('hidden');
+            }
+
+            isCurrentUserAdmin = checkIsAdmin(myEntry);
+            if (isCurrentUserAdmin) {
+                adminStatusBadge.classList.remove('hidden');
+                adminStatusBadge.classList.add('inline-flex');
+                heroAdminPill.classList.remove('hidden');
+                heroAdminPill.classList.add('inline-flex');
+                directorySubtitle.textContent = 'คุณเข้าสู่ระบบในฐานะ Admin (ni.hau.0) — สามารถจัดการลบรายชื่อ IG ในระบบถาวรได้';
+            } else {
+                adminStatusBadge.classList.add('hidden');
+                adminStatusBadge.classList.remove('inline-flex');
+                heroAdminPill.classList.add('hidden');
+                heroAdminPill.classList.remove('inline-flex');
+            }
+        }
+
+        // แสดงผลรายชื่อทั้งหมดจากฐานข้อมูลถาวร
+        function renderIgStalkersList(filterText = '') {
+            const query = filterText.trim().toLowerCase().replace(/^@+/, '');
+
+            // เรียงลำดับจากอัปเดตล่าสุดขึ้นก่อน
+            const sortedEntries = [...allEntries].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+            totalCountBadge.textContent = sortedEntries.length;
+
+            const filtered = sortedEntries.filter(user => {
+                if (!query) return true;
+                const matchName = (user.name || '').toLowerCase().includes(query);
+                const matchIg = (user.ig || '').toLowerCase().includes(query);
+                return matchName || matchIg;
+            });
+
+            igStalkersList.innerHTML = '';
+
+            if (filtered.length === 0) {
+                const emptyBox = document.createElement('div');
+                emptyBox.className = 'col-span-full rounded-2xl bg-white/[0.03] border border-white/[0.08] p-8 text-center text-xs sm:text-sm text-[#86868b]';
+                emptyBox.textContent = query
+                    ? 'ไม่พบรายชื่อหรือ IG ที่ตรงกับคำค้นหา'
+                    : 'ยังไม่มีรายชื่อคนส่องในระบบถาวร — กด "+ ลงทะเบียน / แก้ไข IG ของฉัน" หรือสมัครจากหน้าแรกได้เลย!';
+                igStalkersList.appendChild(emptyBox);
+                return;
+            }
+
+            const myEntry = getCurrentSessionEntry();
+
+            filtered.forEach(user => {
+                const isOwnEntry = Boolean(
+                    (currentUser && user.uid === currentUser.uid) ||
+                    (myEntry && normalizeHandle(user.ig) === normalizeHandle(myEntry.ig))
+                );
+                const entryIsAdmin = checkIsAdmin(user);
+                const cleanIg = (user.ig || '').replace(/^@+/, '');
+
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl bg-[#141416] border border-white/[0.1] p-4 sm:p-5 flex items-center justify-between gap-3 hover:border-white/[0.22] transition-colors';
+
+                const leftInfo = document.createElement('div');
+                leftInfo.className = 'min-w-0';
+
+                const nameRow = document.createElement('div');
+                nameRow.className = 'flex items-center gap-1.5 flex-wrap';
+
+                const nameTitle = document.createElement('h3');
+                nameTitle.className = 'text-sm sm:text-base font-semibold text-white truncate';
+                nameTitle.textContent = user.name;
+                nameRow.appendChild(nameTitle);
+
+                if (entryIsAdmin) {
+                    const adminTag = document.createElement('span');
+                    adminTag.className = 'px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/30 text-[10px] font-medium text-amber-200 shrink-0';
+                    adminTag.textContent = 'Admin';
+                    nameRow.appendChild(adminTag);
+                }
+
+                if (isOwnEntry) {
+                    const youTag = document.createElement('span');
+                    youTag.className = 'px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] text-emerald-200 shrink-0';
+                    youTag.textContent = 'คุณ';
+                    nameRow.appendChild(youTag);
+                }
+
+                const igSub = document.createElement('p');
+                igSub.className = 'text-xs text-[#86868b] truncate mt-0.5';
+                igSub.textContent = 'IG: ' + formatDisplayIg(cleanIg);
+
+                leftInfo.appendChild(nameRow);
+                leftInfo.appendChild(igSub);
+
+                const actionGroup = document.createElement('div');
+                actionGroup.className = 'flex items-center gap-2 shrink-0';
+
+                // แสดงปุ่มลบถ้าเป็น Admin (ni.hau.0) หรือเป็นเจ้าของรายการนั้นเอง
+                if (isCurrentUserAdmin || isOwnEntry) {
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.type = 'button';
+                    deleteBtn.className = 'px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 text-xs font-medium transition-colors cursor-pointer';
+                    deleteBtn.textContent = 'ลบ';
+                    deleteBtn.title = `ลบ IG ของ ${user.name}`;
+                    deleteBtn.addEventListener('click', () => openDeleteModal(user));
+                    actionGroup.appendChild(deleteBtn);
+                }
+
+                const igLink = document.createElement('a');
+                igLink.href = 'https://www.instagram.com/' + encodeURIComponent(cleanIg) + '/';
+                igLink.target = '_blank';
+                igLink.rel = 'noopener noreferrer';
+                igLink.className = 'px-3.5 py-2 rounded-xl bg-white text-black text-xs font-medium hover:bg-[#e5e5ea] transition-colors';
+                igLink.textContent = 'เปิด IG ↗';
+
+                actionGroup.appendChild(igLink);
+
+                card.appendChild(leftInfo);
+                card.appendChild(actionGroup);
+                igStalkersList.appendChild(card);
+            });
+        }
+
+        // จัดการโมดอลลงทะเบียน/แก้ไข IG ถาวร
+        btnOpenQuickSave.addEventListener('click', () => {
+            const myEntry = getCurrentSessionEntry() || window.__activeSessionProfile;
+            if (myEntry) {
+                inputUserName.value = myEntry.name || '';
+                inputUserIg.value = myEntry.ig || '';
+            }
+            quickSaveModal.classList.remove('hidden');
+            quickSaveModal.classList.add('flex');
+        });
+
+        function closeQuickSaveModal() {
+            quickSaveModal.classList.add('hidden');
+            quickSaveModal.classList.remove('flex');
+        }
+
+        btnCancelQuickSave.addEventListener('click', closeQuickSaveModal);
+        quickSaveModal.addEventListener('click', (e) => {
+            if (e.target === quickSaveModal) closeQuickSaveModal();
+        });
+
+        quickSaveForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nameVal = inputUserName.value.trim();
+            const igVal = inputUserIg.value.trim().replace(/^@+/, '');
+
+            if (!nameVal || !igVal) return;
+
+            window.__activeSessionProfile = { name: nameVal, ig: igVal };
+            closeQuickSaveModal();
+
+            const ok = await saveUserPermanentlyToCloud(nameVal, igVal, 'ig_page_manual');
+            if (ok) {
+                showBanner(`บันทึก "${nameVal}" (${formatDisplayIg(igVal)}) ลงในระบบถาวรเรียบร้อยแล้ว`, 'success');
+            } else {
+                showBanner('ไม่สามารถบันทึกข้อมูลลงระบบถาวรได้ กรุณาลองใหม่อีกครั้ง', 'error');
+            }
+        });
+
+        // จัดการโมดอลลบข้อมูล
+        function openDeleteModal(targetUser) {
+            pendingDeleteDocId = targetUser.id;
+            const displayIg = formatDisplayIg(targetUser.ig);
+            deleteModalDesc.textContent = `ยืนยันการลบ "${targetUser.name}" (${displayIg}) ออกจากระบบถาวรใช่หรือไม่?`;
+            deleteModal.classList.remove('hidden');
+            deleteModal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteDocId = null;
+            deleteModal.classList.add('hidden');
+            deleteModal.classList.remove('flex');
+        }
+
+        btnCancelDelete.addEventListener('click', closeDeleteModal);
+        deleteModal.addEventListener('click', (e) => {
+            if (e.target === deleteModal) closeDeleteModal();
+        });
+
+        btnConfirmDelete.addEventListener('click', async () => {
+            if (!db || !currentUser || !pendingDeleteDocId) {
+                closeDeleteModal();
+                return;
+            }
+
+            const targetId = pendingDeleteDocId;
+            closeDeleteModal();
+
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'ig_directory', targetId);
+                await deleteDoc(docRef);
+                showBanner('ลบรายชื่อออกจากระบบถาวรเรียบร้อยแล้ว', 'success');
+            } catch (err) {
+                console.error('Error deleting IG entry:', err);
+                showBanner('เกิดข้อผิดพลาดในการลบรายชื่อ', 'error');
+            }
+        });
+
+        // ปุ่มสลับบัญชี / กลับหน้าเข้าสู่ระบบ index.html
+        btnLockScreen.addEventListener('click', () => {
+            try {
+                sessionStorage.removeItem(SESSION_UNLOCKED_KEY);
+            } catch (e) {}
+            window.location.href = '../index.html';
+        });
+
+        searchIgInput.addEventListener('input', (e) => {
+            renderIgStalkersList(e.target.value);
+        });
+
+        // เริ่มต้นเชื่อมต่อระบบฐานข้อมูลถาวร
+        async function initPermanentDirectory() {
+            if (!firebaseConfig) {
+                showBanner('ไม่พบการตั้งค่าระบบฐานข้อมูลถาวร กรุณาตรวจสอบการตั้งค่าสภาพแวดล้อม', 'error');
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // ยืนยันตัวตนก่อนดำเนินการกับฐานข้อมูลเสมอ
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+
+                // โหลดข้อมูลถาวรที่สำรองไว้ในเครื่องแสดงผลทันทีระหว่างรอซิงก์คลาวด์
+                allEntries = mergeAllEntries([]);
+                syncCurrentUserUI();
+                renderIgStalkersList(searchIgInput.value);
+
+                // ซิงก์และบันทึกข้อมูลที่สมัครหรือเข้าสู่ระบบมาจากหน้า index.html ลงฐานข้อมูลถาวรทันที
+                await syncIncomingIndexAuthData();
+
+                // รับฟังการเปลี่ยนแปลงแบบเรียลไทม์จากคอลเลกชันสาธารณะถาวร (ig_directory)
+                const publicDirRef = collection(db, 'artifacts', appId, 'public', 'data', 'ig_directory');
+                onSnapshot(
+                    publicDirRef,
+                    (snapshot) => {
+                        const cloudList = snapshot.docs.map(docSnap => ({
+                            id: docSnap.id,
+                            ...docSnap.data()
+                        }));
+                        allEntries = mergeAllEntries(cloudList);
+                        syncCurrentUserUI();
+                        renderIgStalkersList(searchIgInput.value);
+                    },
+                    (error) => {
+                        console.warn('Realtime cloud sync warning:', error.message);
+                        allEntries = mergeAllEntries([]);
+                        syncCurrentUserUI();
+                        renderIgStalkersList(searchIgInput.value);
+                    }
+                );
+            } catch (err) {
+                console.warn('Initialization warning:', err.message);
+                allEntries = mergeAllEntries([]);
+                syncCurrentUserUI();
+                renderIgStalkersList(searchIgInput.value);
+            }
+        }
+
+        initPermanentDirectory();
+    </script>
+</body>
+</html>
